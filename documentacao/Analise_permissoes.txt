@@ -1,0 +1,107 @@
+# Análise de Permissões de Arquivos no Linux
+
+## 1. Introdução
+
+As permissões de arquivos no Linux determinam quais usuários podem ler, modificar ou executar determinado arquivo.
+
+O sistema utiliza três categorias de acesso:
+
+- Proprietário: usuário responsável pelo arquivo.
+- Grupo: usuários pertencentes ao grupo associado.
+- Outros: todos os demais usuários.
+
+## 2. Tipos de permissões
+
+| Permissão | Significado | Valor |
+| --------- | ----------- | ----- |
+| r         | Leitura     | 4     |
+| w         | Escrita     | 2     |
+| x         | Execução    | 1     |
+
+## 3. Configurações aplicadas
+
+### Arquivo público — 644
+
+Permite que todos os usuários leiam o arquivo, mas somente o proprietário pode modificá-lo.
+
+### Arquivo interno — 640
+
+Permite leitura e escrita ao proprietário, leitura ao grupo e nenhum acesso aos demais usuários.
+
+### Arquivo confidencial — 600
+
+Restringe a leitura e a escrita ao proprietário, impedindo o acesso dos demais usuários pelas permissões tradicionais.
+
+### Script de teste — 750
+
+Permite ao proprietário ler, modificar e executar o arquivo. O grupo pode ler e executar, enquanto os demais usuários não possuem acesso.
+
+## 4. Riscos de permissões inadequadas
+
+Uma configuração como `chmod 777` concede leitura, escrita e execução ao proprietário, ao grupo e aos demais usuários.
+
+Isso pode permitir modificações indevidas, execução de arquivos por pessoas não autorizadas e exposição de informações.
+
+## 5. Conclusão
+
+A atividade demonstrou que o controle adequado das permissões é importante para proteger arquivos e reduzir riscos de acesso indevido.
+
+O uso do comando `chmod` permite ajustar essas permissões conforme a necessidade de segurança de cada arquivo.
+
+## 6. Comandos utilizados
+
+```
+chmod 644 arquivos_teste/publico.txt
+chmod 640 arquivos_teste/interno.txt
+chmod 600 arquivos_teste/confidencial.txt
+chmod 750 arquivos_teste/script_teste.sh
+ls -l arquivos_teste/os demais usuários.
+```
+
+## 2. Tipos de permissões
+
+| Permissão | Significado | Valor |
+| --------- | ----------- | ----: |
+| r         | Leitura     |     4 |
+| w         | Escrita     |     2 |
+| x         | Execução    |     1 |
+
+## 3. Configurações aplicadas
+
+### Arquivo público — 644
+
+Permite que todos os usuários leiam o arquivo, mas somente o proprietário pode modificá-lo.
+
+### Arquivo interno — 640
+
+Permite leitura e escrita ao proprietário, leitura ao grupo e nenhum acesso aos demais usuários.
+
+### Arquivo confidencial — 600
+
+Restringe a leitura e a escrita ao proprietário, impedindo o acesso dos demais usuários pelas permissões tradicionais.
+
+### Script de teste — 750
+
+Permite ao proprietário ler, modificar e executar o arquivo. O grupo pode ler e executar, enquanto os demais usuários não possuem acesso.
+
+## 4. Riscos de permissões inadequadas
+
+Uma configuração como `chmod 777` concede leitura, escrita e execução ao proprietário, ao grupo e aos demais usuários.
+
+Isso pode permitir modificações indevidas, execução de arquivos por pessoas não autorizadas e exposição de informações.
+
+## 5. Conclusão
+
+A atividade demonstrou que o controle adequado das permissões é importante para proteger arquivos e reduzir riscos de acesso indevido.
+
+O uso do comando `chmod` permite ajustar essas permissões conforme a necessidade de segurança de cada arquivo.
+
+## 6. Comandos utilizados
+
+```bash
+chmod 644 arquivos_teste/publico.txt
+chmod 640 arquivos_teste/interno.txt
+chmod 600 arquivos_teste/confidencial.txt
+chmod 750 arquivos_teste/script_teste.sh
+ls -l arquivos_teste/
+```

@@ -1,0 +1,31 @@
+leonardo@SIBITO:~/AuditoriaPermissoesLinux$ ls publico.txt
+ls: cannot access 'publico.txt': No such file or directory
+leonardo@SIBITO:~/AuditoriaPermissoesLinux$ ls arquivos_teste/publico.txt
+arquivos_teste/publico.txt
+leonardo@SIBITO:~/AuditoriaPermissoesLinux$ cat publico.txt
+cat: publico.txt: No such file or directory
+leonardo@SIBITO:~/AuditoriaPermissoesLinux$ cat arquivos_teste/publico.txt
+Informações de acesso publico.
+leonardo@SIBITO:~/AuditoriaPermissoesLinux$ echo "Informações internas da equipe." > arquivos_teste/interno.txt
+leonardo@SIBITO:~/AuditoriaPermissoesLinux$ echo "Informações confidencias de teste." > arquivos_teste/confidencial.txt
+leonardo@SIBITO:~/AuditoriaPermissoesLinux$ echo '#!/bin/bash' > arquivos_teste/script_teste.txt
+leonardo@SIBITO:~/AuditoriaPermissoesLinux$ 'echo "Laboratorio de auditoria de permissoes."' >> arquivos_teste/script_teste.txt
+echo "Laboratorio de auditoria de permissoes.": command not found
+leonardo@SIBITO:~/AuditoriaPermissoesLinux$ cat arquivos_teste/script_teste.txt
+#!/bin/bash
+leonardo@SIBITO:~/AuditoriaPermissoesLinux$ echo 'echo "Laboratorio de auditoria de permissoes"' >> arquivos_teste/script_teste.sh
+leonardo@SIBITO:~/AuditoriaPermissoesLinux$ cat arquivos_teste/script_teste.txt
+#!/bin/bash
+leonardo@SIBITO:~/AuditoriaPermissoesLinux$ chmod 644 arquivos_teste/publico.txt
+leonardo@SIBITO:~/AuditoriaPermissoesLinux$ chmod 640 arquivos_teste/interno.txt
+leonardo@SIBITO:~/AuditoriaPermissoesLinux$ chmod 600  touch arquivos_teste/confidencial.txt
+chmod: cannot access 'touch': No such file or directory
+leonardo@SIBITO:~/AuditoriaPermissoesLinux$ chmod 600 arquivos_teste/confidencial.txt
+leonardo@SIBITO:~/AuditoriaPermissoesLinux$ chmod 750 arquivos_teste/script_teste.txt
+leonardo@SIBITO:~/AuditoriaPermissoesLinux$ ls -l arquivos_teste
+total 20
+-rw------- 1 leonardo leonardo 37 Dec 28 15:03 confidencial.txt
+-rw-r----- 1 leonardo leonardo 34 Dec 28 15:02 interno.txt
+-rw-r--r-- 1 leonardo leonardo 33 Dec 28 14:59 publico.txt
+-rw-r--r-- 1 leonardo leonardo 46 Dec 28 15:05 script_teste.sh
+-rwxr-x--- 1 leonardo leonardo 12 Dec 28 15:03 script_teste.txt
